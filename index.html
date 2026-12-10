@@ -84,23 +84,50 @@
         visibility: hidden;
       }
 
-      #home-loader span {
+      #home-loader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(29, 21, 48, 0.18) 1.3px, transparent 1.9px) center / 28px 28px;
+        mask-image: radial-gradient(ellipse min(70vw, 440px) min(65vh, 280px) at center,
+          transparent 12%, #000 42%, transparent 100%);
+      }
+
+      #home-loader::after {
+        content: "";
+        grid-area: 1 / 1;
         box-sizing: border-box;
-        width: 48px;
-        height: 48px;
-        border: 5px solid #ff5a36;
-        border-right-color: #ffd2c2;
+        width: 64px;
+        height: 64px;
+        border: 1px solid #ff5a36;
         border-radius: 50%;
+        opacity: 0.18;
+        transform: scale(1.25);
+      }
+
+      #home-loader svg {
+        grid-area: 1 / 1;
+        width: 64px;
+        height: 64px;
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        #home-loader span {
-          animation: home-loader-spin 800ms linear infinite;
+        #home-loader svg {
+          animation: home-loader-pulse 1.8s ease-in-out infinite;
+        }
+
+        #home-loader::after {
+          animation: home-loader-ripple 1.8s ease-out infinite;
         }
       }
 
-      @keyframes home-loader-spin {
-        to { transform: rotate(1turn); }
+      @keyframes home-loader-pulse {
+        45% { transform: scale(0.92); }
+      }
+
+      @keyframes home-loader-ripple {
+        from { opacity: 0.36; transform: scale(0.94); }
+        80%, to { opacity: 0; transform: scale(1.85); }
       }
 
       /* Keep the server-rendered headline readable if the runtime is unavailable. */
@@ -415,7 +442,11 @@
     <!-- End of headEnd -->
   </head>
   <body>
-    <div id="home-loader" role="status" aria-label="Loading homepage"><span aria-hidden="true"></span></div>
+    <div id="home-loader" role="status" aria-label="Loading homepage">
+      <svg viewBox="-2 -2 104 104" aria-hidden="true">
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#ff5a36" stroke-width="18" />
+      </svg>
+    </div>
     <!-- Start of bodyStart -->
 
     <!-- End of bodyStart -->
