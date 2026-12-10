@@ -65,6 +65,101 @@
     <meta name="twitter:image" content="https://itswebly.com/assets/itswebly-social-preview.png?v=2" />
     <meta name="twitter:image:alt" content="Itswebly. Web development and AI solutions." />
 
+    <link rel="preload" href="./assets/824829-PCXT6E5YCQO6SSVLT6UZPPGT7QKGXOUS.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      #home-loader {
+        display: none;
+      }
+
+      .home-loading #home-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        background: #fff7ec;
+      }
+
+      .home-loading #main {
+        visibility: hidden;
+      }
+
+      #home-loader span {
+        box-sizing: border-box;
+        width: 48px;
+        height: 48px;
+        border: 5px solid #ff5a36;
+        border-right-color: #ffd2c2;
+        border-radius: 50%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #home-loader span {
+          animation: home-loader-spin 800ms linear infinite;
+        }
+      }
+
+      @keyframes home-loader-spin {
+        to { transform: rotate(1turn); }
+      }
+
+      /* Keep the server-rendered headline readable if the runtime is unavailable. */
+      [data-framer-name="Studio Headline"] {
+        container-type: inline-size;
+      }
+
+      :root:not(.home-loading) [data-framer-name="Studio Headline"] div:not([data-home-hero-ready]) > h1 {
+        font-size: clamp(40px, 11.63cqw, 132px) !important;
+        padding-top: max(22px, .26em) !important;
+      }
+
+      :root:not(.home-loading) [data-framer-name="Studio Headline"] div:not([data-home-hero-ready]) > h1 > span {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let observer;
+
+        function revealHomepage() {
+          clearTimeout(timeout);
+          observer?.disconnect();
+          root.classList.remove("home-loading");
+        }
+
+        const timeout = setTimeout(revealHomepage, 4000);
+        root.classList.add("home-loading");
+
+        document.addEventListener("DOMContentLoaded", () => {
+          if (!root.classList.contains("home-loading")) return;
+
+          const main = document.getElementById("main");
+          const fonts = document.fonts;
+          const fontsReady = fonts && Promise.allSettled([
+            fonts.load('400 1em "Anton"'),
+            fonts.load('700 1em "JetBrains Mono"'),
+            fonts.load('700 1em "Figtree"'),
+          ]);
+
+          function checkHero() {
+            if (!main.querySelector("[data-home-hero-ready]")) return;
+            observer.disconnect();
+            Promise.resolve(fontsReady).then(revealHomepage);
+          }
+
+          observer = new MutationObserver(checkHero);
+          observer.observe(main, {
+            childList: true,
+            subtree: true,
+            attributeFilter: ["data-home-hero-ready"],
+          });
+          checkHero();
+        }, { once: true });
+      })();
+    </script>
+
     <script>
       ((s, k, r) => {
         let a = new Set(),
@@ -320,6 +415,7 @@
     <!-- End of headEnd -->
   </head>
   <body>
+    <div id="home-loader" role="status" aria-label="Loading homepage"><span aria-hidden="true"></span></div>
     <!-- Start of bodyStart -->
 
     <!-- End of bodyStart -->
